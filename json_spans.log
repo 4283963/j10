@@ -1,0 +1,31 @@
+{"traceID": "trace-001", "spanID": "span-001", "parentSpanID": null, "serviceName": "api-gateway", "operation": "handle_request", "startTime": 1000000, "duration": 1850000}
+{"traceID": "trace-001", "spanID": "span-002", "parentSpanID": "span-001", "serviceName": "auth-service", "operation": "validate_token", "startTime": 1250000, "duration": 300000}
+{"traceID": "trace-001", "spanID": "span-003", "parentSpanID": "span-001", "serviceName": "user-service", "operation": "get_user_profile", "startTime": 1700000, "duration": 450000}
+{"traceID": "trace-001", "spanID": "span-004", "parentSpanID": "span-003", "serviceName": "postgres", "operation": "SELECT users", "startTime": 2170000, "duration": 350000}
+{"traceID": "trace-001", "spanID": "span-005", "parentSpanID": "span-001", "serviceName": "auth-service", "operation": "check_permissions", "startTime": 2600000, "duration": 250000}
+
+{"traceID": "trace-002", "spanID": "span-006", "parentSpanID": null, "serviceName": "api-gateway", "operation": "handle_request", "startTime": 3000000, "duration": 1400000}
+{"traceID": "trace-002", "spanID": "span-007", "parentSpanID": "span-006", "serviceName": "auth-service", "operation": "validate_token", "startTime": 3300000, "duration": 600000}
+{"traceID": "trace-002", "spanID": "span-008", "parentSpanID": "span-007", "serviceName": "redis", "operation": "GET token", "startTime": 4100000, "duration": 100000}
+
+{"traceID": "trace-003", "spanID": "span-009", "parentSpanID": null, "serviceName": "api-gateway", "operation": "create_order", "startTime": 5000000, "duration": 3500000}
+{"traceID": "trace-003", "spanID": "span-010", "parentSpanID": "span-009", "serviceName": "auth-service", "operation": "authenticate", "startTime": 5200000, "duration": 700000}
+{"traceID": "trace-003", "spanID": "span-011", "parentSpanID": "span-009", "serviceName": "order-service", "operation": "process_order", "startTime": 6100000, "duration": 900000}
+{"traceID": "trace-003", "spanID": "span-012", "parentSpanID": "span-011", "serviceName": "payment-service", "operation": "charge", "startTime": 7500000, "duration": 800000}
+{"traceID": "trace-003", "spanID": "span-013", "parentSpanID": "span-009", "serviceName": "inventory-service", "operation": "reserve_stock", "startTime": 8300000, "duration": 200000}
+
+{"traceID": "trace-004", "spanID": "span-014", "parentSpanID": null, "serviceName": "api-gateway", "operation": "search_request", "startTime": 9000000, "duration": 2100000}
+{"traceID": "trace-004", "spanID": "span-015", "parentSpanID": "span-014", "serviceName": "auth-service", "operation": "check_auth", "startTime": 9200000, "duration": 150000}
+{"traceID": "trace-004", "spanID": "span-016", "parentSpanID": "span-014", "serviceName": "search-service", "operation": "query", "startTime": 9900000, "duration": 1000000}
+{"traceID": "trace-004", "spanID": "span-017", "parentSpanID": "span-016", "serviceName": "elasticsearch", "operation": "search_query", "startTime": 10400000, "duration": 450000}
+
+{"traceID": "trace-005", "spanID": "span-018", "parentSpanID": null, "serviceName": "api-gateway", "operation": "handle_request", "startTime": 12000000, "duration": 1600000}
+{"traceID": "trace-005", "spanID": "span-019", "parentSpanID": "span-018", "serviceName": "auth-service", "operation": "validate_token", "startTime": 12300000, "duration": 400000}
+{"traceID": "trace-005", "spanID": "span-020", "parentSpanID": "span-018", "serviceName": "user-service", "operation": "get_profile", "startTime": 12900000, "duration": 500000}
+{"traceID": "trace-005", "spanID": "span-021", "parentSpanID": "span-020", "serviceName": "postgres", "operation": "SELECT", "startTime": 13600000, "duration": 150000}
+
+{"traceID": "trace-006", "spanID": "span-022", "parentSpanID": null, "serviceName": "api-gateway", "operation": "checkout", "startTime": 14000000, "duration": 2800000}
+{"traceID": "trace-006", "spanID": "span-023", "parentSpanID": "span-022", "serviceName": "auth-service", "operation": "verify", "startTime": 14200000, "duration": 350000}
+{"traceID": "trace-006", "spanID": "span-024", "parentSpanID": "span-022", "serviceName": "cart-service", "operation": "get_items", "startTime": 14800000, "duration": 300000}
+{"traceID": "trace-006", "spanID": "span-025", "parentSpanID": "span-022", "serviceName": "payment-service", "operation": "process_payment", "startTime": 15400000, "duration": 1200000}
+{"traceID": "trace-006", "spanID": "span-026", "parentSpanID": "span-025", "serviceName": "stripe-api", "operation": "charge_customer", "startTime": 16200000, "duration": 300000}
